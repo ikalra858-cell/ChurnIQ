@@ -358,7 +358,7 @@ BCA Student | Machine Learning & AI Enthusiast
 Interested in building practical machine learning applications and intelligent systems.
 
 - **GitHub:** [GitHub Profile](https://github.com/ikalra858-cell)
-- **LinkedIn:** [LinkedIn Profile](www.linkedin.com/in/ishakalra1403)
+- **LinkedIn:** [LinkedIn Profile](https://www.linkedin.com/in/ishakalra1403/)
 
 ---
 
