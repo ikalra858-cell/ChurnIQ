@@ -1,3 +1,4 @@
+
 # ChurnIQ — Customer Churn Intelligence
 
 **An interactive machine learning application for customer churn analysis, risk prediction, and data-driven business insights.**
@@ -9,7 +10,7 @@
 [![Plotly](https://img.shields.io/badge/Plotly-Visualization-3F4F75?logo=plotly)](https://plotly.com/)
 [![Project Status](https://img.shields.io/badge/Status-Completed-success)]()
 
-**[Live Demo](LIVE_APP_URL) | [GitHub Repository](GITHUB_REPOSITORY_URL)**
+**[Live Demo](https://churniq-c2nufeyztgjcnbvrrcg5vu.streamlit.app/) | [GitHub Repository](https://github.com/ikalra858-cell/ChurnIQ)**
 
 ---
 
@@ -59,12 +60,14 @@ ChurnIQ addresses this problem by:
 ## Key Features
 
 ### 1. Business Overview
+
 - Overall customer base analysis.
 - Retained and churned customer distribution.
 - Key business performance indicators.
 - Churn analysis across contract types, tenure groups, and internet services.
 
 ### 2. Churn Analysis
+
 - Interactive filtering by contract type and customer tenure.
 - Dynamic churn-rate and customer-count comparisons.
 - Customer segment analysis.
@@ -72,13 +75,15 @@ ChurnIQ addresses this problem by:
 - CSV export of filtered customer data.
 
 ### 3. Churn Prediction
+
 - Individual customer churn probability prediction.
 - Interactive customer profile inputs.
 - Higher-risk and lower-risk example customer presets.
-- Classification based on a configurable probability threshold stored with the model.
+- Classification using the saved probability threshold of 0.35.
 - One-variable-at-a-time sensitivity analysis to compare hypothetical customer profiles.
 
 ### 4. Model Performance
+
 - Accuracy, Precision, Recall, F1-score, and ROC-AUC.
 - Confusion matrix visualization.
 - ROC curve.
@@ -89,14 +94,27 @@ ChurnIQ addresses this problem by:
 
 ## Dashboard Preview
 
-Screenshots of the deployed application will be added here.
+Explore the different sections of the deployed ChurnIQ application.
 
-| Dashboard Section | Preview |
-|---|---|
-| Business Overview | Coming soon |
-| Churn Analysis | Coming soon |
-| Churn Prediction | Coming soon |
-| Model Performance | Coming soon |
+### Business Overview
+
+![Business Overview](screenshots/business_overview.png)
+
+### Churn Analysis
+
+![Churn Analysis](screenshots/churn_analysis.png)
+
+### Churn Prediction
+
+![Churn Prediction](screenshots/churn_prediction.png)
+
+### Model Performance
+
+![Model Performance](screenshots/model_performance.png)
+
+### Feature Importance
+
+![Feature Importance](screenshots/model_performance_features.png)
 
 ---
 
@@ -110,6 +128,7 @@ Screenshots of the deployed application will be added here.
 | Machine Learning | Scikit-learn |
 | Model Serialization | Joblib |
 | Dashboard Development | Streamlit |
+| Dataset Retrieval | KaggleHub |
 | Development Environment | Jupyter Notebook |
 
 ---
@@ -122,25 +141,35 @@ ChurnIQ/
 ├── app.py
 ├── requirements.txt
 │
-├── data/
-│   └── raw/
-│       └── WA_Fn-UseC_-Telco-Customer-Churn.csv
-│
 ├── models/
 │   └── customer_churn_gb_pipeline.joblib
 │
 ├── notebooks/
 │   └── customer_churn_prediction.ipynb
 │
+├── screenshots/
+│   ├── business_overview.png
+│   ├── churn_analysis.png
+│   ├── churn_prediction.png
+│   ├── model_performance.png
+│   └── model_performance_features.png
+│
+├── .streamlit/
+│   └── secrets.toml
+│
 ├── .gitignore
 └── README.md
 ```
+
+**Note:** The dataset CSV and `secrets.toml` are excluded from the GitHub repository. The application retrieves the dataset through KaggleHub at runtime.
 
 ---
 
 ## Dataset
 
 **Dataset:** IBM Telco Customer Churn
+
+[View Dataset on Kaggle](https://www.kaggle.com/datasets/blastchar/telco-customer-churn)
 
 The project uses a publicly available telecommunications customer dataset containing **7,043 customer records**.
 
@@ -218,7 +247,7 @@ The default classification threshold of 0.50 is not necessarily optimal for ever
 
 For ChurnIQ, a threshold of 0.35 was selected to identify more potentially churning customers and improve recall, while considering the associated precision trade-off.
 
-The application also provides an interactive threshold analysis to demonstrate how changing the threshold affects precision, recall, and the number of flagged customers.
+The application also provides an interactive threshold analysis to demonstrate how changing the threshold affects precision, recall, and the number of flagged customers. This exploration is illustrative; deployed predictions continue to use the saved threshold of 0.35.
 
 **Evaluation Caveat:** The test set was used more than once during model comparison and experimentation. Therefore, the reported metrics may be somewhat optimistic estimates of performance on completely unseen customers. The classification threshold was selected using out-of-fold training predictions.
 
@@ -231,7 +260,7 @@ Follow these steps to run ChurnIQ locally.
 ### 1. Clone the Repository
 
 ```bash
-git clone GITHUB_REPOSITORY_URL
+git clone https://github.com/ikalra858-cell/ChurnIQ.git
 cd ChurnIQ
 ```
 
@@ -244,11 +273,13 @@ python -m venv .venv
 Activate the environment:
 
 **Windows PowerShell**
+
 ```powershell
 .venv\Scripts\Activate.ps1
 ```
 
 **macOS / Linux**
+
 ```bash
 source .venv/bin/activate
 ```
@@ -259,7 +290,23 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-### 4. Run the Application
+### 4. Configure Kaggle API Access
+
+ChurnIQ retrieves the dataset using KaggleHub. A Kaggle API token is required.
+
+Create a `.streamlit` directory in the project root and add a `secrets.toml` file inside it.
+
+Add your token to the file:
+
+```toml
+KAGGLE_API_TOKEN = "YOUR_KAGGLE_API_TOKEN"
+```
+
+Generate your API token through your Kaggle account settings.
+
+**Important:** Keep your API token private. Do not commit `secrets.toml` or share your token publicly.
+
+### 5. Run the Application
 
 ```bash
 python -m streamlit run app.py --theme.base dark --theme.primaryColor "#C9A96A"
@@ -310,8 +357,8 @@ BCA Student | Machine Learning & AI Enthusiast
 
 Interested in building practical machine learning applications and intelligent systems.
 
-- **GitHub:** [GitHub Profile](GITHUB_PROFILE_URL)
-- **LinkedIn:** [LinkedIn Profile](LINKEDIN_PROFILE_URL)
+- **GitHub:** [GitHub Profile](https://github.com/ikalra858-cell)
+- **LinkedIn:** [LinkedIn Profile](www.linkedin.com/in/ishakalra1403)
 
 ---
 
